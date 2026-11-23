@@ -64,7 +64,7 @@ variable or by any other route.
    Allow about one to several minutes per page with equations, depending on how long the
    model thinks, plus a few minutes of narration. Report the actual time when it finishes.
 
-       "${CLAUDE_SKILL_DIR}/paper-audio" [--no-appendices] [--no-check] [--no-explain] [--voice ID] "<paper.pdf>"
+       "${CLAUDE_SKILL_DIR}/paper-audio" [--no-appendices] [--no-check] [--no-explain] [--keep-citations] [--voice ID] "<paper.pdf>"
 
    Several PDFs can go in one call. Output lands beside each PDF: `<paper>.mp3` and
    `<paper>.txt`; the log goes to `~/Library/Logs/paper-audio/`.
@@ -82,7 +82,11 @@ variable or by any other route.
      those explanations went out unchecked.
    - *leftover markers or tags*: an extraction bug in pdf2audio; worth fixing in the
      project, not something to fix by hand in the output.
-   - *reference-like lines*: the reference list was not recognised and is being read.
+   - *reference-like lines* or *signs of a reference list*: the reference list was not
+     recognised and is being read.
+   - *paragraphs end mid-sentence*: a sentence broken by a page or column break, or by an
+     equation left out. pdf2audio rejoins page-break splits itself, so a count here is
+     usually an equation left out.
    - *speaking rate outside 100–220 words/min* (normal is about 115–130 with pauses): long
      silences or garbled text; look at the log, and only then, with the user's agreement, at
      the text.
