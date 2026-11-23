@@ -19,6 +19,7 @@ EXPLAIN=1
 CHECK=1
 APPENDICES=1
 NOTIFY=0
+CITATIONS=0
 VOICE=""
 
 usage() {
@@ -31,6 +32,8 @@ Usage: paper-audio [options] <paper.pdf> [more.pdf ...]
   --no-check        skip the second pass in which the model checks each explanation
                     against the equation and corrects it (on by default; it about
                     doubles the equation time)
+  --keep-citations  read in-text citations; by default "(Smith et al., 2020)" and "[3]"
+                    are left out and "Smith et al. (2020) showed" is read without the year
   --voice ID        Kokoro voice (default af_heart; see pdf2audio --list-voices)
   --notify          post a macOS notification when each paper is done
   -h, --help        show this
@@ -63,6 +66,7 @@ while [ $# -gt 0 ]; do
     --no-explain) EXPLAIN=0 ;;
     --check) CHECK=1 ;;
     --no-check) CHECK=0 ;;
+    --keep-citations) CITATIONS=1 ;;
     --voice)
       case "${2-}" in ''|-*) echo "paper-audio: --voice needs a voice ID" >&2; exit 2 ;; esac
       VOICE="$2"; shift ;;
@@ -100,6 +104,7 @@ for pdf in "${files[@]}"; do
   [ "$EXPLAIN" = 1 ] && args+=(--explain-equations)
   [ "$EXPLAIN" = 1 ] && [ "$CHECK" = 1 ] && args+=(--check-equations)
   [ "$APPENDICES" = 0 ] && args+=(--no-appendices)
+  [ "$CITATIONS" = 1 ] && args+=(--keep-citations)
   [ -n "$VOICE" ] && args+=(--voice "$VOICE")
 
   echo "== $name"
@@ -137,6 +142,13 @@ for pdf in "${files[@]}"; do
   leftovers=$(( $(grep -c '\[\[EQ' "$txt") + $(grep -c '</\?sup>' "$txt") ))
   refs=$(grep -ciE '\bdoi: ?10\.|\bISSN\b' "$txt")
   tables=$(grep -c 'Table omitted\.' "$txt")
+  # Counted by pdf2audio from the narrated text: paragraphs ending mid-sentence before one
+  # starting in lower case, and signs of a reference list (surnames with initials such as
+  # "Botha, P.", volume and pages such as "14(1), 33-47"). The DOI count above misses a list
+  # being read, since DOI links are removed before narration. Both are empty when the
+  # installed pdf2audio predates these counts, and then raise no check.
+  split=$(grep -o 'Split sentences: [0-9]*' "$log" | tail -1 | awk '{print $3}')
+  refsigns=$(grep -o 'Reference signs: [0-9]*' "$log" | tail -1 | awk '{print $3}')
 
   echo "   audio: $mp3 ($audio_len, $words words, ${wpm} words/min)"
   echo "   text:  $txt"
@@ -146,6 +158,8 @@ for pdf in "${files[@]}"; do
   flags=()
   [ "$leftovers" -gt 0 ] && flags+=("$leftovers leftover markers or tags in the text")
   [ "$refs" -gt 0 ] && flags+=("$refs reference-like lines (DOI/ISSN) still in the text")
+  [ "${refsigns:-0}" -ge 5 ] && flags+=("$refsigns signs of a reference list in the text (surnames with initials, volume and page ranges): the reference list is probably being read")
+  [ "${split:-0}" -gt 0 ] && flags+=("$split paragraphs end mid-sentence before one starting in lower case (a sentence broken by a page or column break, or by an equation left out, and read with a pause)")
   if [ "${secs:-0}" -eq 0 ]; then flags+=("the MP3's length could not be read")
   elif [ "$wpm" -lt 100 ] || [ "$wpm" -gt 220 ]; then flags+=("speaking rate $wpm words/min is outside the usual 100-220"); fi
   [ "$EXPLAIN" = 1 ] && [ "$missed" -gt 0 ] && flags+=("$missed of $n_equations equations not explained: $by_number announced by number, $left_out without a number and left out of the narration")
