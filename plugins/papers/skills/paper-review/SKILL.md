@@ -5,11 +5,11 @@ description: "Multi-agent academic paper review system. Use this skill whenever 
 
 # Paper Review Skill
 
-A multi-agent iterative paper review system that simulates rigorous peer review, synthesises actionable feedback, and (with human approval) implements improvements.
+A multi-agent paper review system that simulates rigorous peer review, synthesises actionable feedback, and (with human approval) implements improvements.
 
 ## Overview
 
-This skill spawns parallel specialist review agents, a synthesis agent, a devil's advocate, and a verification agent, orchestrated across up to 5 human-gated iterations. The goal is to surface real issues a reviewer would raise, not to produce generic praise.
+This skill spawns parallel specialist review agents, a synthesis agent and a devil's advocate for one human-gated review round. A further round runs only when the user asks for one. The goal is to surface real issues a reviewer would raise, not to produce generic praise.
 
 ## Quick reference: agent roster
 
@@ -23,7 +23,7 @@ This skill spawns parallel specialist review agents, a synthesis agent, a devil'
 | Devil's Advocate | Strongest possible objection to main claim | 1 |
 | Synthesis | Reconciles reviews, ranks changes, flags disagreements | 2 |
 | Implementation | Applies approved changes, produces diffs | 4 |
-| Verification | Checks changes are correct and introduced no new issues | 5 |
+| Verification (the session itself, no agent) | Checks the diff against the approved changes and that LaTeX compiles | 5 |
 
 ## Workflow
 
@@ -42,7 +42,7 @@ Before starting, read the relevant reference files:
 
 4. **Set iteration counter** to 1.
 
-5. **Tell the user the cost and wait for a go-ahead.** Before Phase 1, state how many rounds you plan and how many agents each round uses: six reviewers and one synthesis agent, plus an implementation agent and a verification agent in rounds that reach Phases 4 and 5. Wait for the user to say go ahead in chat. A full run uses a large share of a usage allowance.
+5. **Tell the user the cost and wait for a go-ahead.** Before Phase 1, state how many agents the round uses: six reviewers and one synthesis agent, plus an implementation agent if it reaches Phase 4. Wait for the user to say go ahead in chat. A full run uses a large share of a usage allowance.
 
 ### Phase 1: Parallel Specialist Reviews
 
@@ -125,28 +125,23 @@ If the paper is PDF-only, skip automated implementation. Instead, produce a deta
 
 ### Phase 5: Verification
 
-A verification agent receives:
-- The original paper
-- The modified paper
-- The approved change list
-- The implementation checklist
+The session checks the implementation itself, without a new agent, using the approved change list
+and the implementation checklist:
 
-It checks:
-- Every approved change was actually implemented
-- No approved change was incorrectly implemented
-- No unapproved changes were introduced
-- The changes didn't introduce new inconsistencies (e.g., a modified claim in §3 now contradicts §5)
-- LaTeX compiles without errors (if source is available, run `pdflatex` or `latexmk`)
+- every approved change was implemented, and no unapproved change was introduced, read from the diff;
+- each changed passage still agrees with the lines around it and with any section it refers to;
+- LaTeX compiles without errors (if source is available, run `pdflatex` or `latexmk`).
 
-Output: a short verification report with pass/fail per change item and any new issues found.
+Only the changed lines are checked; the paper is not reviewed again. Output: a short report with
+pass or fail per change item (`VerificationReport` in `references/output-schemas.md`). The user
+then reads and approves the changed text.
 
-### Iteration
+### Further rounds
 
-After Phase 5, present the verification report and ask the user whether to:
-- **Iterate**: Return to Phase 1 with the modified paper (increment iteration counter)
-- **Stop**: The user is satisfied
-
-Maximum 5 iterations. By iteration 3, if the review is still surfacing critical issues, flag this to the user; it may indicate a structural problem that line edits won't fix.
+After Phase 5, present the report. Another round from Phase 1 runs only if the user asks for one
+(increment the iteration counter). If a second round still surfaces critical issues, say so: it
+may indicate a structural problem that line edits will not fix, and `research:convergence-check`
+can show whether the rounds are converging.
 
 ## Configuration
 

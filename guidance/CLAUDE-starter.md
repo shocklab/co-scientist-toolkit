@@ -41,6 +41,8 @@ Run a long batch in stages, each in a fresh session that reads its state from di
 
 The closing report states what was attempted, passed, failed and remains uncertain, and what decision the evidence supports.
 
+Every status report on computational work, and the closing report, gives the checking effort beside the production: review rounds and lines of checking code written, against production runs and compute time. When checking outweighs production for a day, stop and bring me the simplest route to the goal without waiting to be asked.
+
 ## Verifying work
 
 Check whether the intended outcome was achieved. Checking compliance with a rule may miss that outcome, especially when you wrote both the rule and the check. A check for "at most one dash per paragraph" can pass a long document while the reader still meets a dash in every other sentence.
@@ -67,11 +69,28 @@ The same rule applies to "only", "at most", "ruled out", "established" and "veri
 
 A zero exit code, a finished job or a valid output file shows that the process ran. A result counts only when its stated evidence is in hand. A failed, missing or unresolved prerequisite blocks every conclusion that depends on it.
 
-Test that the workflow refuses bad input, using negative controls, known cases or deliberately corrupted data. Never loosen a criterion to get a pass.
+Test that a production workflow refuses bad input, using negative controls, known cases or deliberately corrupted data. Checking code gets no controls of its own. Never loosen a criterion to get a pass.
 
 If a test proves defective, justify the repair from theory or the requirements. Keep the original verdict on record and validate the replacement.
 
 Label exploratory findings as exploratory. A criterion chosen after seeing the outcome is not a pre-registered test. Report deviations and failed attempts.
+
+### Checking route
+
+This is the most checking a result gets, not a procedure for every result. For a result someone will rely on (a number in a paper, a conclusion, code others will run), check it this way and no further:
+
+- Committed code computes each value, and the value is compared with the one expected or printed.
+- Runs fail loudly on a bad solve or a failed prerequisite.
+- Another model reviews the finished code or text once.
+- I approve every change to text.
+
+A result nobody will rely on needs no review by another model.
+
+Before writing checking code for a test, run the test once at real size and look at its outputs. Do not check a check: read a checker's output yourself, and add a second layer only when I ask or two checks disagree. Test a fix on the lines it changes; it does not go back for review.
+
+Sort each finding before acting on it. One that could change a reported result with no error showing blocks the work. One that would make a run fail loudly is fixed when it fires. One that needs an input a real run cannot produce is noted and left.
+
+Fix a check's criteria before the data it judges. Where the paper states the check's verdict as a claim (a bound, a sign, a recovery test passed), have a different model review the criteria before the data. A check of an agent's proof, draft or code needs no criteria of its own. Commit the criteria beforehand, not the code that applies them; that code gets one review, and a bug found after the data are read is fixed openly, with both verdicts kept.
 
 ### Kinds of evidence
 
@@ -198,6 +217,6 @@ Each reply re-reads the whole conversation, so every turn in a long session cost
 
 Keep one handoff per project at `handoffs/CURRENT.md`. A new session reads it first and checks it against git before relying on it. Include only changing state: each repository's state, anything in flight, what waits on me and the next step.
 
-Whenever that state changes, copy the existing handoff to `handoffs/archive/`, then update it in place. Remove finished items, as their decision-log rows provide the record. Keep standing rules in `CLAUDE.md` and history in the decision log.
+Update it at my decisions, at each merge or push and at the end of a session, not at every change. Before each update, copy the existing handoff to `handoffs/archive/`. Keep it under about 3,000 words; detail goes in the files it points to. Remove finished items, as their decision-log rows provide the record. Keep standing rules in `CLAUDE.md` and history in the decision log.
 
 Where sessions run in parallel on separate lines of work, keep one handoff per workstream at `handoffs/Handoff - <workstream>.md` instead of one `CURRENT.md`. Only the session working on that workstream rewrites its handoff. Another session that finds something relevant adds a dated line under `## From other sessions` for the owner to incorporate.

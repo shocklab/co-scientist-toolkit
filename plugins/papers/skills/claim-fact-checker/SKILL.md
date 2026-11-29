@@ -67,7 +67,7 @@ Resolve paths inline first, as the workflow has no filesystem access. Then pass 
 
 ## Token cost
 
-Each claim requires two subagents (verifier and skeptic), so a 40-claim report needs about 80 subagent calls. This cost suits a pre-publication audit of a high-value document or review, but not a quick sanity check. Reduce it by passing only the review, item or section you changed. For a handful of claims, checking the text against its sources yourself is cheaper.
+Each claim requires two subagents (verifier and skeptic), so a 40-claim report needs about 80 subagent calls. This cost suits a pre-publication audit of a high-value document or review, but not a quick sanity check. Reduce it by passing only the review, item or section you changed. Run it once on a finished document; after the fix plan is applied, check only the claims that changed, not the whole document again. For a handful of claims, checking the text against its sources yourself is cheaper.
 
 ## Verdicts
 

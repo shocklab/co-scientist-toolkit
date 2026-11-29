@@ -22,6 +22,10 @@ Healthy critique-and-revise loops *converge*: round 2 finds finer-grained versio
   the bottleneck. (Strong results constrain the framing; weak results admit many.)
 - **Motivation drift**: each revision moves toward defensibility/cleanliness and away from
   the seed observation that started the project.
+- **Checking outgrowing the work**: review rounds and checking code grow faster than the runs
+  or text they check, and new checks are written to check earlier ones. The remedy is the
+  simplest route to the goal: compare each output with its expected value, let runs fail
+  loudly, and review the finished work once.
 
 The instinct under sunk cost is to find a new framing for existing experiments rather than
 rethink the setup. This skill exists to make that pattern *visible* before it consumes weeks.
