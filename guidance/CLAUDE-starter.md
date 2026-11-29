@@ -77,12 +77,14 @@ Label exploratory findings as exploratory. A criterion chosen after seeing the o
 
 ### Checking route
 
-By default, check a result this way and no further:
+This is the most checking a result gets, not a procedure for every result. For a result someone will rely on (a number in a paper, a conclusion, code others will run), check it this way and no further:
 
 - Committed code computes each value, and the value is compared with the one expected or printed.
 - Runs fail loudly on a bad solve or a failed prerequisite.
 - Another model reviews the finished code or text once.
 - I approve every change to text.
+
+A result nobody will rely on needs no review by another model.
 
 Before writing checking code for a test, run the test once at real size and look at its outputs. Do not check a check: read a checker's output yourself, and add a second layer only when I ask or two checks disagree. Test a fix on the lines it changes; it does not go back for review.
 
