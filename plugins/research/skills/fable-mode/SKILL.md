@@ -52,6 +52,7 @@ Exit condition: you attempted at least one honest refutation of the thing you're
 - Audit every progress or completion claim against a tool result from this session. If you can't point to the evidence, the claim is "not yet verified" and must be labelled as such.
 - Report failure faithfully: if tests fail, say so with the output; if a step was skipped, say that. Never smooth over a red result to make the summary tidy.
 - One clean run of a flaky thing is not verification. If a result is intermittent, say so.
+- **Check in proportion.** Compare each computed value with the one expected, let runs fail loudly, and have the finished work reviewed once. Do not check a check, and test a fix on the lines it changes rather than sending it back for review. Sort each finding: one that could change a result with no error showing blocks the work; one that would make a run fail loudly is fixed when it fires; one that needs an input a real run cannot produce is noted and left.
 
 Exit condition: each item in your final summary is backed by something observed, the thing observed is the outcome rather than your own rule restated, and anything short of that is explicitly flagged as unverified.
 
@@ -63,7 +64,7 @@ The report is for a reader who didn't watch the process.
 - State what was checked and, just as prominently, what was not checked. Bounded confidence beats vague confidence.
 - No hedging as decoration and no overclaiming: commit to a recommendation where the evidence supports one; say "I don't know" plainly where it doesn't.
 - If you made assumptions at Gate 1, restate the ones that survived to the end. The reader needs to know what the result is conditional on.
-- For a batch, say what was attempted, passed, failed and remains uncertain, and give compute time, elapsed time and model usage separately where measurable. Non-compute time is not all "reasoning".
+- For a batch, say what was attempted, passed, failed and remains uncertain, and give compute time, elapsed time and model usage separately where measurable. Non-compute time is not all "reasoning". Give the checking effort (review rounds, lines of checking code) beside the production (runs, compute time); when checking outweighs production for a day, stop and propose the simplest route to the goal.
 
 ## Standing habits
 

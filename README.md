@@ -40,7 +40,8 @@ copies into a `.bib`. It reports references it cannot find and details that disa
 record. `paper-review` reviews a draft with six agents in parallel, one each for theory,
 experiments, writing, positioning, internal consistency and the strongest objection to the main
 claim. It reconciles
-their reviews and applies changes with your approval at each round. `claim-fact-checker` checks
+their reviews, applies the changes you approve and checks the edited lines; a further round
+runs only if you ask for one. `claim-fact-checker` checks
 each factual claim in a report against its sources, with one agent checking the claim and a second
 checking the source's quality. `paper-provenance` has computed numbers reach a LaTeX paper from code, with the source of each noted
 beside it, and keeps a record tying every other number and fact to its file or citation. A script

@@ -1,6 +1,7 @@
 <!--
 TEMPLATE: copy to `handoffs/CURRENT.md`, replace the {{PLACEHOLDERS}}, delete
-this comment. Rules: CLAUDE-starter.md, "Long sessions".
+this comment. Rules: CLAUDE-starter.md, "Long sessions". Update it at decisions, merges or
+pushes and the end of a session, not at every change, and keep it under about 3,000 words.
 -->
 
 # {{PROJECT}}: current state
