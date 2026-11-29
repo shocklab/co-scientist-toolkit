@@ -258,4 +258,4 @@ The positioning agent adds a `references_found` field:
 - `scores` maps the chosen venue's dimension names to values on its scales. Include overall and confidence entries if the form has them. Do not use another venue's names or scales. If no form could be found, use the fallback or generic dimensions and say so in `rubric_source`.
 - `recommendation` is a string containing one label from the chosen venue's recommendation scale. Copy the label exactly as it appears in the form.
 - The synthesis agent's `change_list` items reference finding IDs via `source_findings`.
-- The implementation and verification agents reference change IDs from the synthesis output.
+- The implementation agent's log and the Phase 5 `VerificationReport` reference change IDs from the synthesis output.
