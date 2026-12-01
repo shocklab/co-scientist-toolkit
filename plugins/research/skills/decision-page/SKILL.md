@@ -67,6 +67,11 @@ on record (for example `handoffs/<topic>/page-data.json`):
 - Keep the `title` short, as it is also the browser tab's name. Group cards by subject, not
   severity.
 - The last card is often about the user's own copies or setup, if the change also applies there.
+- On computational work, open the page with the project's goal, its deliverables and the real
+  output each has so far, in five lines at most, and say in each card which deliverable the
+  choice serves. A choice that can only be explained through the project's own machinery (a test
+  rig, a rule or code name coined in the work) does not go on the page: make it, or put the way to
+  remove the machinery to the user instead.
 
 ## 3. Build and publish
 

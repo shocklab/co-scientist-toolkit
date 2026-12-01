@@ -194,14 +194,12 @@ wrong is expensive.
 
 ## Proof patterns for load-bearing results
 
-- **Held-out equation with teeth.** Solve using a subset of the
+- **Held-out equation.** Solve using a subset of the
   equations, keep one out entirely, and gate that it vanishes on the
-  solution - an unfitted witness. Then corrupt one derived coefficient
-  and confirm the held-out equation now fails, proving the check can
-  detect error at all.
+  solution: an unfitted witness.
 - **Control run with the old assumption.** When a changed assumption changes a result, rerun
-  the same code with the old assumption restored. Require exact reproduction of the old result
-  before accepting the new answer as a consequence of the stated change, not a bug.
+  the same code with the old assumption restored. Require the old result to the digits it was reported
+  with before accepting the new answer as a consequence of the stated change, not a bug.
 - **Known results first.** Code that extends a calculation re-derives
   the results already established (lower orders, special cases) in the
   same script before computing anything new.

@@ -21,7 +21,8 @@ Read this file and `notes/decision-log.md` before doing anything else.
   explicit input path and writes a sidecar (`figures/<name>.source.txt`) naming the results folder
   and the commit it came from.
 - `results/<run>/`: each run folder holds a `MANIFEST.txt` written by the job itself, recording its
-  inputs, code commit, configuration, seeds, start and end times and exit status. Broken or
+  inputs with the hash of each input data file, code commit, configuration, seeds, start and end
+  times and exit status. Broken or
   superseded runs move to `_ARCHIVE/` with a `DO_NOT_USE.md`, out of reach of every figure script.
 - `notes/`: working notes, literature notes and drafts. `notes/decision-log.md` records choices
   (format below).
@@ -59,16 +60,21 @@ global gitignore.
   decision log what each comparison tests.
 - A run that finished is not a result. A zero exit code or a valid output file shows the code ran.
   A failed, missing or unresolved prerequisite check blocks every conclusion built on it. Analysis
-  scripts refuse bad input rather than pass it through; test that with negative controls, known
-  cases and deliberately corrupted inputs. Checking code gets no controls of its own.
+  scripts refuse bad input rather than pass it through; test that with known cases and the failures
+  a real run can meet (a failed solve, a missing or truncated file). Checking code gets no controls
+  of its own.
 - Check a result the paper uses this way and no further: committed code computes each value and
-  compares it with the one expected or printed, runs fail loudly on a bad solve or a failed
-  prerequisite, and another model reviews the finished code or text once. Before writing checking
-  code for a test, run the test once at real size and look at its outputs. Do not check a check,
+  compares it with the one expected or printed, to the digits the paper prints or a tolerance set
+  beforehand from the method's precision; runs fail loudly on a bad solve or a failed prerequisite;
+  and another model reviews the finished code or text once. Before writing checking code for a
+  test, run the test once at real size and look at its outputs. Before building substantial
+  checking code or running long synthetic tests, run the analysis once end to end on development
+  data (never held-out data) and show the result, labelled exploratory. Do not check a check,
   and test a fix on the lines it changes without sending it back for review. A finding that could
   change a reported result with no error showing blocks the work; one that would make a run fail
-  loudly is fixed when it fires; one that needs an input a real run cannot produce is noted and
-  left.
+  loudly is fixed when it fires; one that needs an input a real run cannot produce (a forged,
+  swapped or deliberately built file) is noted and left, and review briefs put such findings out of
+  scope.
 - Where the paper states a check's verdict as a claim (a bound, a sign, a recovery test passed),
   write its criteria down and have a different model review them before the data. The criteria are
   committed beforehand, not the code that applies them.
