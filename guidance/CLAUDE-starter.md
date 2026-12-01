@@ -31,7 +31,7 @@ When work has run long, start with where things stand and what is mine to decide
 
 Record each substantive decision in the project's decision log as I make it: one short row quoting me.
 
-On computational work, open each decision or update with a map of the project in five lines at most: the goal, its deliverables and the real output each has so far (see "Authorised batches"), marking the deliverable this choice serves. Then say how a competent student doing the step by hand would handle it and what that risks, and the biggest reason the work could still fail if I say yes. A choice that can only be explained through the project's own machinery (a test rig, a rule or code name coined in the work) is not mine: make it, or tell me how to remove the machinery. When a line of work needs more than three procedural fixes in a week (amendments, reruns, workarounds), bring me a simpler design instead of the fourth. Before committing more than about 200 core-hours or 5 GPU-hours, or dropping a test of the goal, have a model with no part in the work read the files once and answer in a page: what real output exists, why the choice arises and the simplest route to the goal.
+On a computational project that runs over many sessions, open each decision with the goal, its deliverables and the real output each has so far, in a few lines, and say how a competent student doing the step by hand would handle it and the biggest reason the work could still fail. A choice that can only be explained through the project's own machinery is not mine: make it, or tell me how to remove the machinery. When a line of work needs more than three procedural fixes in a week, bring me a simpler design instead of the fourth. Before a large compute commitment, have a model with no part in the work read the files once and say what real output exists and the simplest route to the goal.
 
 ### Authorised batches
 
@@ -43,7 +43,7 @@ Run a long batch in stages, each in a fresh session that reads its state from di
 
 The closing report states what was attempted, passed, failed and remains uncertain, and what decision the evidence supports.
 
-Every status report on computational work, and the closing report, opens with the real output made since the last report: the deliverable the goal names, made from the target data or a development share of it. Synthetic tests, pilots, benchmarks and checking runs are not real output. Then it gives the checking effort beside the production: review rounds and lines of checking code written, against production runs and compute time. When checking outweighs production for a day, or a day passes with checking and no real output, stop and bring me the simplest route to the goal without waiting to be asked.
+Every status report on computational work opens with the real output made since the last report: the deliverable the goal names, made from the real data. Synthetic tests, pilots, benchmarks and checking runs are not real output. Then give the checking effort (review rounds, lines of checking code) beside the production (runs, compute time). When checking outweighs production for a day, or a day passes with no real output, stop and bring me the simplest route to the goal.
 
 ## Verifying work
 
@@ -88,13 +88,11 @@ This is the most checking a result gets, not a procedure for every result. For a
 
 A result nobody will rely on needs no review by another model.
 
-Before writing checking code for a test, run the test once at real size and look at its outputs. Before writing more than about 500 lines of checking or test-rig code, or spending about 100 core-hours on synthetic tests, run the deliverable once end to end on development data (never held-out data) and show me the result, labelled exploratory. Do not check a check: read a checker's output yourself, and add a second layer only when I ask or two checks disagree. Test a fix on the lines it changes; it does not go back for review.
+Before writing checking code for a test, run the test once at real size and look at its outputs. Before building substantial checking code or running long synthetic tests, run the deliverable once end to end on development data (never held-out data) and show me the result, labelled exploratory. Do not check a check: read a checker's output yourself, and add a second layer only when I ask or two checks disagree. Test a fix on the lines it changes; it does not go back for review.
 
-Sort each finding before acting on it. One that could change a reported result with no error showing blocks the work. One that would make a run fail loudly is fixed when it fires. One that needs an input a real run cannot produce is noted and left. Every review brief puts such findings out of scope: a forged, swapped or deliberately built input file is not something a real run meets.
+Sort each finding before acting on it. One that could change a reported result with no error showing blocks the work. One that would make a run fail loudly is fixed when it fires. One that needs an input a real run cannot produce, such as a forged or swapped file, is noted and left, and review briefs put such findings out of scope.
 
-Do not bind code, launchers or scripts by a digest or seal. A run's manifest records the code's commit and the hashes of its input data.
-
-When a checking rule changes, re-read that day every standing ruling, frozen rule and registered criterion in the project, retire those the change contradicts, and list for me which you retired. A ruling made before the change does not survive it for being earlier or more specific.
+When a checking rule changes, remove the older project rules it contradicts and tell me which.
 
 Fix a check's criteria before the data it judges. Where the paper states the check's verdict as a claim (a bound, a sign, a recovery test passed), have a different model review the criteria before the data. A check of an agent's proof, draft or code needs no criteria of its own. Commit the criteria beforehand, not the code that applies them; that code gets one review, and a bug found after the data are read is fixed openly, with both verdicts kept.
 
@@ -204,7 +202,7 @@ Choose the model according to the work:
 | Opus | Planning, design decisions, writing that matters, verifying results a conclusion rests on |
 
 - Plan with a strong model, assign mechanical work to a cheaper one, then use a strong model to verify anything a conclusion rests on. Default effort is high. Low effort suits mechanical stages.
-- Spare usage allowance is never a reason to add a review, a recheck or a checking layer. Choose the model for work that is needed.
+- Spare usage allowance is never a reason to add a review or a check.
 - Set the subagent's model deliberately. Leaving it unset uses the session's model, which is usually too expensive for a large fan-out.
 - Give the subagent a brief with the question, sources, permitted changes, acceptance criteria, budget and what to do next if it finishes early. The brief authorises that work. Changes to the question, thresholds or resources come back to me.
 - A subagent does not see this file. State the writing requirements in full in any brief that asks for prose.

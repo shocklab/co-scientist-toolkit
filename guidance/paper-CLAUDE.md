@@ -67,16 +67,14 @@ global gitignore.
   compares it with the one expected or printed, to the digits the paper prints or a tolerance set
   beforehand from the method's precision; runs fail loudly on a bad solve or a failed prerequisite;
   and another model reviews the finished code or text once. Before writing checking code for a
-  test, run the test once at real size and look at its outputs. Before more than about 500 lines of
-  checking code or about 100 core-hours of synthetic tests, run the analysis once end to end on
-  development data (never held-out data) and show the result, labelled exploratory. Do not check a
-  check,
+  test, run the test once at real size and look at its outputs. Before building substantial
+  checking code or running long synthetic tests, run the analysis once end to end on development
+  data (never held-out data) and show the result, labelled exploratory. Do not check a check,
   and test a fix on the lines it changes without sending it back for review. A finding that could
   change a reported result with no error showing blocks the work; one that would make a run fail
   loudly is fixed when it fires; one that needs an input a real run cannot produce (a forged,
   swapped or deliberately built file) is noted and left, and review briefs put such findings out of
-  scope. No digest or seal binds code or scripts; the run's manifest records the commit and the
-  input hashes.
+  scope.
 - Where the paper states a check's verdict as a claim (a bound, a sign, a recovery test passed),
   write its criteria down and have a different model review them before the data. The criteria are
   committed beforehand, not the code that applies them.
